@@ -32,8 +32,9 @@ public class ProductController {
 
     // Crear un nuevo producto
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        return productRepository.save(product);
+    public ResponseEntity<Product> createProduct(@RequestBody Product product) {
+        Product savedProduct = productRepository.save(product);
+        return ResponseEntity.status(201).body(savedProduct);
     }
 
     // Actualizar un producto
